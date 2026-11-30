@@ -1,0 +1,483 @@
+!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CYBER CENTER | Security Hub</title>
+
+<style>
+
+:root {
+
+  --bg:#07090e;
+
+  --panel:#10141e;
+
+  --red:#ff304f;
+
+  --text:#edf1fa;
+
+  --muted:#8993a8;
+
+  --border:#252c3b;
+
+}
+
+* {box-sizing:border-box}
+
+body {
+
+  margin:0;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:Arial,sans-serif;
+
+}
+
+header {
+
+  padding:22px 6%;
+
+  border-bottom:1px solid var(--border);
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:15px;
+
+}
+
+.logo {font-size:22px;font-weight:900;letter-spacing:2px}
+
+.logo span {color:var(--red)}
+
+.status {color:#65e6a3;font-size:12px}
+
+nav {
+
+  display:flex;
+
+  gap:9px;
+
+  padding:15px 6%;
+
+  overflow-x:auto;
+
+  border-bottom:1px solid var(--border);
+
+}
+
+nav button {
+
+  background:transparent;
+
+  border:1px solid var(--border);
+
+  color:var(--muted);
+
+  padding:10px 14px;
+
+  border-radius:7px;
+
+  cursor:pointer;
+
+  white-space:nowrap;
+
+}
+
+nav button.active,nav button:hover {
+
+  border-color:var(--red);
+
+  color:white;
+
+  background:#ff304f18;
+
+}
+
+main {max-width:1150px;margin:auto;padding:35px 6%}
+
+.eyebrow {color:var(--red);font-size:12px;letter-spacing:3px}
+
+h1 {font-size:clamp(28px,6vw,48px);margin:12px 0}
+
+.subtitle {color:var(--muted);line-height:1.6}
+
+.grid {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+  gap:15px;
+
+  margin-top:28px;
+
+}
+
+.card {
+
+  background:var(--panel);
+
+  border:1px solid var(--border);
+
+  border-radius:12px;
+
+  padding:20px;
+
+  transition:.2s;
+
+}
+
+.card:hover {border-color:var(--red);transform:translateY(-3px)}
+
+.card h3 {margin-top:0}
+
+.number {font-size:28px;font-weight:bold;color:var(--red)}
+
+.small {font-size:12px;color:var(--muted)}
+
+section.page {display:none}
+
+section.page.active {display:block;animation:fade .3s}
+
+@keyframes fade {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+input,textarea {
+
+  width:100%;padding:13px;margin:10px 0;
+
+  background:#080b12;border:1px solid var(--border);
+
+  border-radius:7px;color:white;
+
+}
+
+.action {
+
+  background:var(--red);color:white;border:0;
+
+  padding:12px 17px;border-radius:7px;cursor:pointer;
+
+}
+
+.output {
+
+  background:#080b12;border:1px solid var(--border);
+
+  padding:15px;border-radius:8px;margin-top:12px;
+
+  color:#65e6a3;min-height:45px;white-space:pre-wrap;
+
+}
+
+.lesson {margin:12px 0;padding:15px;border-left:3px solid var(--red);background:#10141e}
+
+footer {
+
+  text-align:center;padding:25px;color:var(--muted);
+
+  border-top:1px solid var(--border);font-size:12px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">CYBER<span>CENTER</span></div>
+
+  <div class="status">● SYSTEM ONLINE — DEMO</div>
+
+</header>
+
+<nav>
+
+  <button class="active" onclick="showPage('overview',this)">Overview</button>
+
+  <button onclick="showPage('password',this)">Password Lab</button>
+
+  <button onclick="showPage('threats',this)">Threat Intel</button>
+
+  <button onclick="showPage('news',this)">Cyber News</button>
+
+  <button onclick="showPage('learn',this)">Learning</button>
+
+  <button onclick="showPage('terminal',this)">Terminal</button>
+
+  <button onclick="showPage('tools',this)">Tools</button>
+
+  <button onclick="showPage('settings',this)">Settings</button>
+
+</nav>
+
+<main>
+
+<section id="overview" class="page active">
+
+  <div class="eyebrow">SECURITY OPERATIONS CENTER</div>
+
+  <h1>Welcome to Cyber Center.</h1>
+
+  <p class="subtitle">Explore cybersecurity, learn digital defense and discover the world of ethical hacking.</p>
+
+  <div class="grid">
+
+    <div class="card"><div class="small">PLATFORM STATUS</div><div class="number">ONLINE</div><p class="small">Demo interface active</p></div>
+
+    <div class="card"><div class="small">LEARNING MODULES</div><div class="number">06</div><p class="small">Educational lessons</p></div>
+
+    <div class="card"><div class="small">SECURITY TOOLS</div><div class="number">04</div><p class="small">Local utilities</p></div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <h3>Mission briefing</h3>
+
+    <p class="subtitle">Cybersecurity starts with knowledge. Learn how systems are protected, understand common threats and practice safe digital habits.</p>
+
+  </div>
+
+</section>
+
+<section id="password" class="page">
+
+  <div class="eyebrow">LOCAL SECURITY TOOL</div>
+
+  <h1>Password Lab</h1>
+
+  <p class="subtitle">Check a sample password locally. Never enter a password you actually use.</p>
+
+  <div class="card">
+
+    <input id="pass" type="text" placeholder="Enter a sample password">
+
+    <button class="action" onclick="checkPassword()">Analyze sample</button>
+
+    <div class="output" id="passResult">Waiting for input...</div>
+
+  </div>
+
+</section>
+
+<section id="threats" class="page">
+
+  <div class="eyebrow">THREAT INTELLIGENCE</div>
+
+  <h1>Threat Intel</h1>
+
+  <p class="subtitle">Educational overview of common cybersecurity threats.</p>
+
+  <div class="grid">
+
+    <div class="card"><h3>Phishing</h3><p class="subtitle">Fake messages designed to trick people into sharing information. Check senders and links carefully.</p></div>
+
+    <div class="card"><h3>Malware</h3><p class="subtitle">Software designed to harm devices or access information without permission.</p></div>
+
+    <div class="card"><h3>Social Engineering</h3><p class="subtitle">Manipulation techniques that exploit trust. Pause before sharing sensitive information.</p></div>
+
+    <div class="card"><h3>Weak Passwords</h3><p class="subtitle">Predictable passwords can make accounts easier to compromise. Use unique passwords.</p></div>
+
+  </div>
+
+</section>
+
+<section id="news" class="page">
+
+  <div class="eyebrow">SECURITY UPDATES</div>
+
+  <h1>Cyber News</h1>
+
+  <div class="card">
+
+    <h3>Security awareness briefing</h3>
+
+    <p class="subtitle">This section currently contains educational demo content, not live news feeds.</p>
+
+    <p>• Keep devices and apps updated.</p>
+
+    <p>• Enable multi-factor authentication.</p>
+
+    <p>• Be careful with unexpected attachments.</p>
+
+  </div>
+
+</section>
+
+<section id="learn" class="page">
+
+  <div class="eyebrow">KNOWLEDGE BASE</div>
+
+  <h1>Learning Center</h1>
+
+  <div class="lesson"><b>01 — What is cybersecurity?</b><p class="subtitle">The practice of protecting devices, networks and information.</p></div>
+
+  <div class="lesson"><b>02 — Network basics</b><p class="subtitle">Learn about IP addresses, routers, DNS and how devices communicate.</p></div>
+
+  <div class="lesson"><b>03 — Ethical hacking</b><p class="subtitle">Authorized security testing that helps owners find and fix weaknesses.</p></div>
+
+  <div class="lesson"><b>04 — Encryption</b><p class="subtitle">Methods that make information unreadable without the correct key.</p></div>
+
+  <div class="lesson"><b>05 — Account protection</b><p class="subtitle">Use unique passwords, multi-factor authentication and recovery options.</p></div>
+
+  <div class="lesson"><b>06 — Safe browsing</b><p class="subtitle">Recognize suspicious websites and protect personal information.</p></div>
+
+</section>
+
+<section id="terminal" class="page">
+
+  <div class="eyebrow">EDUCATIONAL SIMULATOR</div>
+
+  <h1>Terminal</h1>
+
+  <p class="subtitle">A safe simulated terminal. Commands do not run on your device.</p>
+
+  <div class="card">
+
+    <div class="output" id="terminalOutput">CYBER CENTER SIMULATOR v1.0
+
+Type help to see available commands.</div>
+
+    <input id="command" placeholder="Type help..." onkeydown="if(event.key==='Enter')runCommand()">
+
+    <button class="action" onclick="runCommand()">Run command</button>
+
+  </div>
+
+</section>
+
+<section id="tools" class="page">
+
+  <div class="eyebrow">SECURITY UTILITIES</div>
+
+  <h1>Tools</h1>
+
+  <div class="grid">
+
+    <div class="card"><h3>Password tips</h3><p class="subtitle">Use a different password for every important account. A password manager can help.</p></div>
+
+    <div class="card"><h3>Privacy checklist</h3><p class="subtitle">Review app permissions, location sharing and public profile information.</p></div>
+
+    <div class="card"><h3>Update reminder</h3><p class="subtitle">Install operating system and application updates from official sources.</p></div>
+
+    <div class="card"><h3>Backup reminder</h3><p class="subtitle">Keep a secure backup of important files.</p></div>
+
+  </div>
+
+</section>
+
+<section id="settings" class="page">
+
+  <div class="eyebrow">PREFERENCES</div>
+
+  <h1>Settings</h1>
+
+  <div class="card">
+
+    <h3>Interface</h3>
+
+    <p class="subtitle">CYBER CENTER — Futuristic dark theme</p>
+
+    <button class="action" onclick="document.body.style.setProperty('--red','#ff304f')">Red theme</button>
+
+    <button class="action" onclick="document.body.style.setProperty('--red','#00bfff')">Blue theme</button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>CYBER CENTER © 2026 — EDUCATION • DEFENSE • AWARENESS</footer>
+
+<script>
+
+function showPage(id,btn){
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+  btn.classList.add('active');
+
+}
+
+function checkPassword(){
+
+  const p=document.getElementById('pass').value;
+
+  let score=0;
+
+  if(p.length>=12)score++;
+
+  if(/[A-Z]/.test(p))score++;
+
+  if(/[a-z]/.test(p))score++;
+
+  if(/[0-9]/.test(p))score++;
+
+  if(/[^A-Za-z0-9]/.test(p))score++;
+
+  const levels=['Very weak','Weak','Moderate','Good','Strong','Very strong'];
+
+  document.getElementById('passResult').textContent=
+
+    p.length===0?'Enter a sample first.':levels[score]+' — '+score+'/5 checks passed.\nThis is a simple local estimate, not a guarantee.';
+
+}
+
+function runCommand(){
+
+  const input=document.getElementById('command');
+
+  const cmd=input.value.trim().toLowerCase();
+
+  const out=document.getElementById('terminalOutput');
+
+  const commands={
+
+    help:'Available commands: help, about, status, clear, tips',
+
+    about:'CYBER CENTER educational terminal simulator.',
+
+    status:'Simulator status: ONLINE. No real system commands are executed.',
+
+    tips:'Security tips: update your devices, use unique passwords, enable MFA.',
+
+    clear:'CLEAR'
+
+  };
+
+  if(cmd==='clear')out.textContent='Terminal cleared.';
+
+  else out.textContent+='\\n> '+cmd+'\\n'+(commands[cmd]||'Unknown command. Type help.');
+
+  input.value='';
+
+}
+
+</script>
+
+</body>
+
+</html>
